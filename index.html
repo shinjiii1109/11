@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #ffdde1, #ee9ca7);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .screen {
+      text-align: center;
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 420px;
+      font-size: 1.8rem;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      position: absolute;
+    }
+
+    .screen.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .small {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-top: 0.8rem;
+    }
+
+    .heart {
+      font-size: 2.5rem;
+      margin-top: 1rem;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .buttons {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+
+    button {
+      padding: 0.8rem 1.8rem;
+      border-radius: 25px;
+      border: none;
+      font-size: 1.1rem;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: white;
+      color: #ff4d6d;
+      position: relative;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Text screens -->
+  <div class="screen">Valentine’s Day is coming… 🫣✨</div>
+  <div class="screen">And it’s not about expensive gifts 🎁💗</div>
+  <div class="screen">It’s about effort 🫶</div>
+  <div class="screen">Time 🛐</div>
+  <div class="screen">Presence 🫠</div>
+  <div class="screen">
+    If you love someone… 🧿<br>
+    show them 😽✨
+    <div class="small">Every day. Not just February 14 💗</div>
+    <div class="heart">❤️</div>
+  </div>
+
+  <!-- Final question -->
+  <div class="screen" id="final">
+    Gauriii… 💗🫶<br>
+    Will you be my Valentine? 😽✨
+
+    <div class="buttons">
+      <button id="yes">YES 💗</button>
+      <button id="no">NO 🙃</button>
+    </div>
+  </div>
+
+  <audio id="song" src="main-tera.mp3"></audio>
+
+  <script>
+    const screens = document.querySelectorAll('.screen');
+    let index = 0;
+
+    function showNext() {
+      if (index > 0) screens[index - 1].classList.remove('show');
+      if (index < screens.length) {
+        screens[index].classList.add('show');
+        index++;
+        if (index < screens.length) {
+          setTimeout(showNext, 2200);
+        }
+      }
+    }
+
+    showNext();
+
+    // NO button runs away
+    const noBtn = document.getElementById('no');
+    noBtn.addEventListener('mouseenter', () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 150 - 75;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+// YES button plays song + final message 💗🎵
+const song = document.getElementById('song');
+document.getElementById('yes').addEventListener('click', () => {
+  song.play();
+  document.getElementById('final').innerHTML = `
+    <div style="font-size:1.5rem; line-height:1.5;">
+      Thank youuu Gauriii!! 😭🫶💗<br><br>
+      You made my dayy yrr thank youuuu sooo mucchhh.<br><br>
+      I dont know how but i have fallen in love with you so deeply 💗🫶<br><br>
+      Luvvvvvv youuuhhhhh sooooooo mucchhhh yrrrrrr 😭😭🫶💗😽✨🤭🧿🫣🫠🛐<br>
+      ummmaaahhhhhh 🛐🫠😭🫶
+      <div class="heart">❤️</div>
+    </div>
+  `;
+});
+  </script>
+
+</body>
+</html>
